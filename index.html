@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DAMAC Riverside Views — Competitive Comparison Matrix 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Libre+Franklin:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0b0f14;
+  --surface: #111820;
+  --surface2: #161e28;
+  --border: rgba(255,255,255,0.07);
+  --border-strong: rgba(255,255,255,0.14);
+
+  --damac-accent: #4ea8de;
+  --damac-glow: rgba(78,168,222,0.12);
+  --damac-col: #0d1e2e;
+  --damac-header: #102840;
+
+  --emaar-accent: #c5a55a;
+  --emaar-col: #1a160a;
+  --emaar-header: #251f0d;
+
+  --tilal-accent: #6aad7e;
+  --tilal-col: #0d1a11;
+  --tilal-header: #112518;
+
+  --row-label-bg: #0e1319;
+  --text-primary: #eaf0f7;
+  --text-secondary: rgba(220,235,250,0.55);
+  --text-muted: rgba(180,200,220,0.35);
+
+  --gold: #c9a84c;
+  --win: #4ade80;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 13px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-width: 900px;
+}
+
+/* ─── PAGE ─── */
+.page { max-width: 1440px; margin: 0 auto; padding: 52px 44px 80px; }
+
+/* ─── MASTHEAD ─── */
+.masthead {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 32px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border-strong);
+  margin-bottom: 36px;
+}
+
+.masthead-label {
+  font-size: 9px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--damac-accent);
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1.12;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+h1 em { font-style: italic; color: var(--damac-accent); }
+
+.masthead-meta {
+  text-align: right;
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  line-height: 2;
+}
+.masthead-meta strong { color: var(--text-primary); font-weight: 500; display: block; }
+
+/* ─── LEGEND BAR ─── */
+.legend {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.legend-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legend-sep {
+  width: 1px; height: 20px;
+  background: var(--border-strong);
+}
+
+.legend-note {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-left: auto;
+  font-style: italic;
+}
+
+/* ─── WINNER BADGE INLINE ─── */
+.win-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--win);
+  background: rgba(74,222,128,0.1);
+  border: 1px solid rgba(74,222,128,0.22);
+  padding: 2px 7px;
+  border-radius: 20px;
+  white-space: nowrap;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+
+/* ─── TABLE SHELL ─── */
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 860px;
+}
+
+/* ─── STICKY CATEGORY DIVIDERS ─── */
+tr.section-divider td {
+  background: var(--bg);
+  padding: 22px 20px 8px;
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  border-bottom: none;
+}
+
+tr.section-divider td:first-child {
+  color: var(--text-muted);
+}
+
+/* ─── COLUMN HEADERS ─── */
+thead tr.col-head th {
+  padding: 0;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.col-inner {
+  padding: 22px 22px 18px;
+}
+
+.col-inner .dev-tag {
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.col-inner .dev-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+  display: block;
+  margin-bottom: 3px;
+}
+
+.col-inner .dev-sub {
+  font-size: 10.5px;
+  display: block;
+  line-height: 1.4;
+}
+
+/* Row label column header */
+th.row-label-head {
+  background: var(--row-label-bg);
+  border-right: 1px solid var(--border);
+  width: 160px;
+  min-width: 160px;
+}
+
+/* DAMAC header */
+th.damac-head { background: var(--damac-header); border-right: 1px solid var(--border); }
+th.damac-head .dev-tag { color: var(--damac-accent); }
+th.damac-head .dev-name { color: var(--damac-accent); }
+th.damac-head .dev-sub { color: rgba(78,168,222,0.55); }
+th.damac-head { border-top: 3px solid var(--damac-accent); }
+
+/* EMAAR header */
+th.emaar-head { background: var(--emaar-header); border-right: 1px solid var(--border); }
+th.emaar-head .dev-tag { color: var(--emaar-accent); }
+th.emaar-head .dev-name { color: var(--emaar-accent); }
+th.emaar-head .dev-sub { color: rgba(197,165,90,0.55); }
+th.emaar-head { border-top: 3px solid var(--emaar-accent); }
+
+/* TILAL header */
+th.tilal-head { background: var(--tilal-header); }
+th.tilal-head .dev-tag { color: var(--tilal-accent); }
+th.tilal-head .dev-name { color: var(--tilal-accent); }
+th.tilal-head .dev-sub { color: rgba(106,173,126,0.55); }
+th.tilal-head { border-top: 3px solid var(--tilal-accent); }
+
+/* ─── DATA ROWS ─── */
+tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+
+tbody tr:hover td { filter: brightness(1.08); }
+
+td {
+  padding: 16px 22px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Row label */
+td.row-label {
+  background: var(--row-label-bg);
+  border-right: 1px solid var(--border-strong);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding-top: 18px;
+  white-space: nowrap;
+  width: 160px;
+}
+
+/* DAMAC cell */
+td.damac-cell {
+  background: var(--damac-col);
+  border-right: 1px solid var(--border);
+  border-left: 1px solid rgba(78,168,222,0.1);
+}
+tbody tr:hover td.damac-cell { background: #0f2236; }
+
+/* EMAAR cell */
+td.emaar-cell {
+  background: var(--emaar-col);
+  border-right: 1px solid var(--border);
+}
+tbody tr:hover td.emaar-cell { background: #211a0c; }
+
+/* TILAL cell */
+td.tilal-cell {
+  background: var(--tilal-col);
+}
+tbody tr:hover td.tilal-cell { background: #0f2015; }
+
+/* ─── CELL INTERNALS ─── */
+.spec-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.1;
+  margin-bottom: 3px;
+}
+
+.spec-value.damac { color: var(--damac-accent); }
+.spec-value.emaar  { color: var(--emaar-accent); }
+.spec-value.tilal  { color: var(--tilal-accent); }
+
+.spec-sub {
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.spec-note {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  margin-top: 5px;
+  font-style: italic;
+}
+
+.cell-text {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.68;
+}
+
+.cell-text strong {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* Pill tags */
+.tag {
+  display: inline-block;
+  padding: 2px 9px;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  margin-bottom: 7px;
+}
+
+.tag-damac { background: rgba(78,168,222,0.15); color: var(--damac-accent); border: 1px solid rgba(78,168,222,0.25); }
+.tag-emaar { background: rgba(197,165,90,0.15); color: var(--emaar-accent); border: 1px solid rgba(197,165,90,0.25); }
+.tag-tilal { background: rgba(106,173,126,0.15); color: var(--tilal-accent); border: 1px solid rgba(106,173,126,0.25); }
+.tag-neutral { background: rgba(255,255,255,0.06); color: var(--text-secondary); border: 1px solid var(--border-strong); }
+
+/* Score bars */
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.score-track {
+  flex: 1;
+  height: 3px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 2px;
+  overflow: hidden;
+  max-width: 120px;
+}
+
+.score-fill { height: 100%; border-radius: 2px; }
+.fill-damac { background: var(--damac-accent); }
+.fill-emaar  { background: var(--emaar-accent); }
+.fill-tilal  { background: var(--tilal-accent); }
+
+.score-pct {
+  font-size: 10px;
+  font-weight: 500;
+}
+
+/* Amenities list */
+.amenity-list {
+  list-style: none;
+  margin-top: 4px;
+}
+
+.amenity-list li {
+  font-size: 12px;
+  color: var(--text-secondary);
+  padding: 3px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  line-height: 1.5;
+}
+
+.amenity-list li:last-child { border-bottom: none; }
+
+.amenity-list li::before {
+  content: '—';
+  font-size: 10px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.amenity-list li.star::before {
+  content: '★';
+  color: var(--gold);
+}
+
+/* Travel times */
+.travel-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.travel-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  gap: 10px;
+}
+
+.travel-dest { color: var(--text-muted); flex: 1; }
+
+.travel-time {
+  font-weight: 500;
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.t-damac { color: var(--damac-accent); }
+.t-emaar  { color: var(--emaar-accent); }
+.t-tilal  { color: var(--tilal-accent); }
+
+/* Unit type chips */
+.unit-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+
+.chip {
+  padding: 3px 10px;
+  font-size: 9.5px;
+  font-weight: 500;
+  border-radius: 2px;
+  letter-spacing: 0.06em;
+  border: 1px solid;
+}
+
+.chip-damac { border-color: rgba(78,168,222,0.3); color: var(--damac-accent); background: rgba(78,168,222,0.07); }
+.chip-emaar { border-color: rgba(197,165,90,0.3); color: var(--emaar-accent); background: rgba(197,165,90,0.07); }
+.chip-tilal { border-color: rgba(106,173,126,0.3); color: var(--tilal-accent); background: rgba(106,173,126,0.07); }
+
+/* ─── VERDICT ROW ─── */
+tr.verdict-row td {
+  padding: 20px 22px;
+  border-top: 1px solid var(--border-strong);
+}
+
+td.verdict-damac { background: rgba(78,168,222,0.08); }
+td.verdict-emaar { background: rgba(197,165,90,0.06); }
+td.verdict-tilal { background: rgba(106,173,126,0.06); }
+
+.verdict-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 7px;
+}
+
+.verdict-damac .verdict-title { color: var(--damac-accent); }
+.verdict-emaar .verdict-title { color: var(--emaar-accent); }
+.verdict-tilal .verdict-title { color: var(--tilal-accent); }
+
+.verdict-body {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+/* ─── FOOTER ─── */
+.footer {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.footer-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.footer-brand span {
+  display: block;
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--damac-accent);
+  margin-bottom: 4px;
+}
+
+.footer-disc {
+  font-size: 9.5px;
+  color: var(--text-muted);
+  max-width: 500px;
+  text-align: right;
+  line-height: 1.7;
+}
+
+/* ─── ANIMATION ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.page { animation: fadeUp 0.5s ease both; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <div>
+      <div class="masthead-label">Dubai Southern Corridor · Residential Outlook · Q1 2026</div>
+      <h1>Competitive <em>Comparison</em> Matrix<br>Side-by-Side Specification Review</h1>
+    </div>
+    <div class="masthead-meta">
+      <strong>DAMAC Sales Training</strong>
+      London Agency Briefing Series<br>
+      AED/GBP: 3.68 · March 2026<br>
+      Confidential — Internal Use Only
+    </div>
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--damac-accent)"></div>
+      DAMAC Riverside Views (Subject)
+    </div>
+    <div class="legend-sep"></div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--emaar-accent)"></div>
+      Emaar South
+    </div>
+    <div class="legend-sep"></div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--tilal-accent)"></div>
+      Tilal Al Ghaf
+    </div>
+    <div class="legend-sep"></div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--win); border-radius:0"></div>
+      Category leader
+    </div>
+    <span class="legend-note">All prices indicative as at Q1 2026. Verify with developer before client presentation.</span>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-wrap">
+  <table>
+
+    <!-- COLUMN HEADERS -->
+    <thead>
+      <tr class="col-head">
+        <th class="row-label-head"></th>
+
+        <th class="damac-head">
+          <div class="col-inner">
+            <span class="dev-tag">★ Subject Property</span>
+            <span class="dev-name">DAMAC Riverside Views</span>
+            <span class="dev-sub">Azure 2 · Dubai Investment Park</span>
+          </div>
+        </th>
+
+        <th class="emaar-head">
+          <div class="col-inner">
+            <span class="dev-tag">Emaar Properties</span>
+            <span class="dev-name">Emaar South</span>
+            <span class="dev-sub">Golf District · Dubai South</span>
+          </div>
+        </th>
+
+        <th class="tilal-head">
+          <div class="col-inner">
+            <span class="dev-tag">Majid Al Futtaim</span>
+            <span class="dev-name">Tilal Al Ghaf</span>
+            <span class="dev-sub">Hessa Street · Al Barsha South</span>
+          </div>
+        </th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <!-- ══ SECTION: OVERVIEW ══ -->
+      <tr class="section-divider">
+        <td colspan="4">01 · Project Overview</td>
+      </tr>
+
+      <!-- Developer -->
+      <tr>
+        <td class="row-label">Developer</td>
+        <td class="damac-cell">
+          <div class="tag tag-damac">DAMAC Properties</div>
+          <div class="cell-text">Est. 2002. 48,000+ units delivered globally. 10+ cities. Listed luxury developer with presence in UK, KSA, Turkey, Singapore.</div>
+        </td>
+        <td class="emaar-cell">
+          <div class="tag tag-emaar">Emaar Properties PJSC</div>
+          <div class="cell-text">Publicly listed. Developer of Downtown Dubai, Dubai Marina, The Dubai Mall. Among the region's most recognised delivery track records.</div>
+        </td>
+        <td class="tilal-cell">
+          <div class="tag tag-tilal">Majid Al Futtaim</div>
+          <div class="cell-text">Private conglomerate. Developer of City Centre malls, Carrefour franchise. Tilal Al Ghaf is the flagship master community. Strong brand equity.</div>
+        </td>
+      </tr>
+
+      <!-- Community Concept -->
+      <tr>
+        <td class="row-label">Community Concept</td>
+        <td class="damac-cell">
+          <div class="spec-value damac" style="font-size:16px;">Waterfront Wellness Urbanism</div>
+          <div class="spec-sub">Riverine corridor inspired by Thames, Hudson, Seine. Apartment towers framing a genuine flowing waterway. Wellness, culture and dining embedded in the water plane.</div>
+        </td>
+        <td class="emaar-cell">
+          <div class="spec-value emaar" style="font-size:16px;">Golf Resort Living</div>
+          <div class="spec-sub">18-hole championship golf course as community centrepiece. Emaar's first fully integrated golf district development. Mixed villa, townhouse and apartment product.</div>
+        </td>
+        <td class="tilal-cell">
+          <div class="spec-value tilal" style="font-size:16px;">Lagoon &amp; Forest Community</div>
+          <div class="spec-sub">70-acre Halo Lagoon and 11km of beachfront. Extensive recreational forest. Positioned as Dubai's most ambitious low-density luxury master community.</div>
+        </td>
+      </tr>
+
+      <!-- Total Area -->
+      <tr>
+        <td class="row-label">Master Plan Area</td>
+        <td class="damac-cell">
+          <div class="spec-value damac">~8M sq ft</div>
+          <div class="spec-sub">Combined DAMAC Riverside (townhouses + Views towers). 8 apartment clusters + villa belt.</div>
+        </td>
+        <td class="emaar-cell">
+          <div class="spec-value emaar">~6.7M sq ft</div>
+          <div class="spec-sub">Golf district + residential zones surrounding the 18-hole course.</div>
+        </td>
+        <td class="tilal-cell">
+          <div class="spec-value tilal">~105M sq ft <span class="win-badge">★ Largest</span></div>
+          <div class="spec-sub">One of Dubai's largest master-planned communities. Expansive low-density layout.</div>
+        </td>
+      </tr>
+
+      <!-- ══ SECTION: UNIT TYPES & SPECS ══ -->
+      <tr class="section-divider">
+        <td colspan="4">02 · Unit Types &amp; Specifications</td>
+      </tr>
+
+      <!-- Unit Types -->
+      <tr>
+        <td class="row-label">Available Unit Types</td>
+        <td class="damac-cell">
+          <div class="unit-chips">
+            <span class="chip chip-damac">Studio</span>
+            <span class="chip chip-damac">1-BR</span>
+            <span class="chip chip-damac">2-BR</span>
+            <span class="chip chip-damac">3-BR</span>
+          </div>
+          <div class="spec-note">Azure 2 focuses on studio and 1-BR apartments. Broader Riverside Views includes larger formats.</div>
+        </td>
+        <td class="emaar-cell">
+          <div class="unit-chips">
+            <span class="chip chip-emaar">1-BR Apt</span>
+            <span class="chip chip-emaar">2-BR Apt</span>
+            <span class="chip chip-emaar">Townhouse</span>
+            <span class="chip chip-emaar">Villa</span>
+          </div>
+          <div class="spec-note">Broad product mix from entry apartments to 5-BR villas. Golf-facing units command significant premium.</div>
+        </td>
+        <td class="tilal-cell">
+          <div class="unit-chips">
+            <span class="chip chip-tilal">Townhouse</span>
+            <span class="chip chip-tilal">4-BR Villa</span>
+            <span class="chip chip-tilal">5-BR Villa</span>
+            <span class="chip chip-tilal">Mansion</span>
+          </div>
+          <div class="spec-note">Predominantly villas and mansions. Limited apartment product. Exclusively ultra-luxury positioning.</div>
+        </td>
+      </tr>
+
+      <!-- Size Range -->
+      <tr>
+        <td class="row-label">Unit Size Range</td>
+        <td class="damac-cell">
+          <div class="spec-value damac">~424 – 1,200 sq ft</div>
+          <div class="spec-sub">Studio from ~424 sq ft · 1-BR from ~650–850 sq ft · balconies standard across all units · expansive windows for river and community views.</div>
+        </td>
+        <td class="emaar-cell">
+          <div class="spec-value emaar">~650 – 6,500 sq ft</div>
+          <div class="spec-sub">Apartments from ~650 sq ft · Townhouses 2,200–3,000 sq ft · Villas 3,500–6,500 sq ft.</div>
+        </td>
+        <td class="tilal-cell">
+          <div class="spec-value tilal">~3,200 – 15,000+ sq ft <span class="win-badge">★ Largest Units</span></div>
+          <div class="spec-sub">Entry villas from ~3,200 sq ft · Mansions exceed 15,000 sq ft with private pools and gardens.</div>
+        </td>
+      </tr>
+
+      <!-- Interior Finish -->
+      <tr>
+        <td class="row-label">Interior Finish</td>
+        <td class="damac-cell">
+          <div class="tag tag-damac">Premium Contemporary</div>
+          <div class="cell-text">Warm earthy tones with sleek contemporary finishes. Marble-look surfaces, integrated kitchen appliances, floor-to-ceiling glazing. Balconies standard. Fully fitted bathrooms with designer fixtures.</div>
+        </td>
+        <td class="emaar-cell">
+          <div class="tag tag-emaar">Emaar Premium Standard</div>
+          <div class="cell-text">Emaar's well-established fit-out standard — high-quality ceramic/porcelain tiles, branded kitchen fittings, neutral palette. Consistent delivery quality with strong resale recognition.</div>
+        </td>
+        <td class="tilal-cell">
+          <div class="tag tag-tilal">Ultra-Luxury Custom</div>
+          <div class="cell-text"><strong>Best-in-class finishes</strong> — natural stone, bespoke joinery, smart home systems, branded sanitary ware (Grohe, Duravit). Each villa sub-community (Elan, Plagette, Lanai) has distinct design language. <span class="win-badge">★ Finish Quality</span></div>
+        </td>
+      </tr>
+
+      <!-- ══ SECTION: PRICING ══ -->
+      <tr class="section-divider">
+        <td colspan="4">03 · Pricing &amp; Payment Structure</td>
+      </tr>
+
+      <!-- Entry Price -->
+      <tr>
+        <td class="row-label">Entry Price (AED)</td>
+        <td class="damac-cell">
+          <div class="spec-value damac">AED 645,000+ <span class="win-badge">★ Lowest Entry</span></div>
+          <div class="spec-sub">Studio from AED 645K · 1-BR from AED 790K+</div>
+          <div class="spec-note">≈ £175,300 – £214,700 at 3.68 rate</div>
+          <div class="score-row">
+            <div class="score-track"><div class="score-fill fill-damac" style="width:55%"></div></div>
+            <span class="score-pct" style="color:var(--damac-accent)">Most accessible</span>
+          </div>
+        </td>
+        <td class="emaar-cell">
+          <div class="spec-value emaar">AED 780,000+</div>
+          <div class="spec-sub">1-BR apartment from AED 780K · Townhouses from AED 1.8M · Villas from AED 2.3M</div>
+          <div class="spec-note">≈ £212,000 – £625,000 GBP</div>
+          <div class="score-row">
+            <div class="score-track"><div class="score-fill fill-emaar" style="width:65%"></div></div>
+            <span class="score-pct" style="color:var(--emaar-accent)">Mid-range</span>
+          </div>
+        </td>
+        <td class="tilal-cell">
+          <div class="spec-value tilal">AED 2,800,000+</div>
+          <div class="spec-sub">Entry villas from AED 2.8M · Mansions AED 10M+</div>
+          <div class="spec-note">≈ £760,900 – £2.7M+ GBP</div>
+          <div class="score-row">
+            <div class="score-track"><div class="score-fill fill-tilal" style="width:95%"></div></div>
+            <span class="score-pct" style="color:var(--tilal-accent)">Ultra-premium</span>
+          </div>
+        </td>
+      </tr>
+
+      <!-- Price per sq ft -->
+      <tr>
+        <td class="row-label">Price per sq ft</td>
+        <td class="damac-cell">
+          <div class="spec-value damac">AED 1,200–1,550 <span class="win-badge">★ Best Value</span></div>
+          <div class="spec-sub">Competitive vs corridor average. Off-plan discount relative to completed stock provides immediate mark-to-market upside on handover.</div>
+        </td>
+        <td class="emaar-cell">
+          <div class="spec-value emaar">AED 1,350–1,800</div>
+          <div class="spec-sub">Emaar brand premium reflected in pricing. Golf-facing units at top of range. Strong secondary market liquidity supports pricing floor.</div>
+        </td>
+        <td class="tilal-cell">
+          <div class="spec-value tilal">AED 1,900–3,500+</div>
+          <div class="spec-sub">Premium for lagoon-facing and beachfront positions. Mansion product commands significant above-market PSF. Pricing fully reflects scarcity and brand position.</div>
+        </td>
+      </tr>
+
+      <!-- Payment Plan -->
+      <tr>
+        <td class="row-label">Payment Plan</td>
+        <td class="damac-cell">
+          <div class="tag tag-damac">Flexible Off-Plan</div>
+          <div class="cell-text">
+            <strong>60/40 structure</strong> — 60% during construction, 40% on handover. Staged construction-linked instalments. Post-handover payment options available on select units. Low initial commitment maximises leverage efficiency for UK buyers.
+          </div>
+        </td>
+        <td class="emaar-cell">
+          <div class="tag tag-emaar">Standard Emaar Plan</div>
+          <div class="cell-text">
+            <strong>Typically 20/80 or 30/70</strong> split (varies by phase). Emaar's payment plans are well-structured but less flexible than boutique developers. Some post-handover options available on selected launches. Mortgage-linked options available through affiliated banks.
+          </div>
+        </td>
+        <td class="tilal-cell">
+          <div class="tag tag-tilal">Luxury Structured Plan</div>
+          <div class="cell-text">
+            <strong>Phased payments</strong> over construction period. Given ticket size (AED 2.8M+), buyers typically utilise mortgage financing. UAE bank lending available up to 50% LTV for non-residents. Fewer post-handover incentives than DAMAC.
+          </div>
+        </td>
+      </tr>
+
+      <!-- Service Charge -->
+      <tr>
+        <td class="row-label">Est. Service Charge</td>
+        <td class="damac-cell">
+          <div class="spec-value damac">AED 12–16 / sq ft p.a.</div>
+          <div class="spec-sub">Inclusive of community amenities, waterfront maintenance, pool and leisure facilities. Managed by DAMAC FM subsidiary.</div>
+        </td>
+        <td class="emaar-cell">
+          <div class="spec-value emaar">AED 14–18 / sq ft p.a.</div>
+          <div class="spec-sub">Golf course maintenance levies apply in addition to standard service charge. Emaar's service charge track record is well-established and predictable.</div>
+        </td>
+        <td class="tilal-cell">
+          <div class="spec-value tilal">AED 18–28 / sq ft p.a.</div>
+          <div class="spec-sub">Higher charge reflects extensive landscaping, lagoon water management, beach maintenance. Premium communities absorb elevated ongoing costs.</div>
+        </td>
+      </tr>
+
+      <!-- ══ SECTION: HANDOVER & DELIVERY ══ -->
+      <tr class="section-divider">
+        <td colspan="4">04 · Handover &amp; Delivery Timeline</td>
+      </tr>
+
+      <!-- Handover Date -->
+      <tr>
+        <td class="row-label">Expected Handover</td>
+        <td class="damac-cell">
+          <div class="spec-value damac">Q4 2027 – Q2 2028</div>
+          <div class="spec-sub">Azure 2 and adjacent clusters phased through 2027–2028. DAMAC's delivery pipeline for Riverside Views is active with construction commenced.</div>
+          <div class="spec-note">Verify latest construction milestone updates with DAMAC project team.</div>
+        </td>
+        <td class="emaar-cell">
+          <div class="spec-value emaar">2025 – 2028 (phased)</div>
+          <div class="spec-sub">Multiple phases already delivered or under active construction. Later phases targeting 2026–2028. Emaar's delivery track record is among the strongest in the UAE market.</div>
+        </td>
+        <td class="tilal-cell">
+          <div class="spec-value tilal">2024 – 2028 (phased) <span class="win-badge">★ Live Delivery</span></div>
+          <div class="spec-sub">Earlier phases (Elan, Plagette, Lanai) completed or near completion. Buyers can access completed product for immediate occupation or rental yield generation. Most advanced delivery stage.</div>
+        </td>
+      </tr>
+
+      <!-- Delivery Confidence -->
+      <tr>
+        <td class="row-label">Delivery Confidence</td>
+        <td class="damac-cell">
+          <div class="tag tag-damac">Strong — Established Developer</div>
+          <div class="cell-text">DAMAC has 48,000+ units delivered globally. RERA-registered. Escrow accounts mandatory. Construction underway on Riverside. Some prior delivery delays on DAMAC projects have been managed and resolved; improved delivery structures in post-2023 launches.</div>
+        </td>
+        <td class="emaar-cell">
+          <div class="tag tag-emaar">Very High — Market Leader</div>
+          <div class="cell-text"><strong>Highest delivery confidence in Dubai market.</strong> Emaar's track record across Downtown, Marina, Dubai Hills and Arabian Ranches sets the benchmark. PJSC governance, listed entity with full regulatory disclosure. Preferred developer for institutional and risk-averse buyers. <span class="win-badge">★ Track Record</span></div>
+        </td>
+        <td class="tilal-cell">
+          <div class="tag tag-tilal">High — MAF Group Backing</div>
+          <div class="cell-text">MAF's conglomerate backing provides strong financial guarantees. Tilal Al Ghaf delivery has proceeded to schedule. Smaller residential pipeline than Emaar reduces delivery complexity risk.</div>
+        </td>
+      </tr>
+
+      <!-- ══ SECTION: LOCATION & CONNECTIVITY ══ -->
+      <tr class="section-divider">
+        <td colspan="4">05 · Location &amp; Connectivity</td>
+      </tr>
+
+      <!-- Key Travel Times -->
+      <tr>
+        <td class="row-label">Key Travel Times</td>
+        <td class="damac-cell">
+          <div class="tag tag-damac">Southern Corridor Core</div>
+          <div class="travel-grid">
+            <div class="travel-row"><span class="travel-dest">Al Maktoum Int'l Airport (DWC)</span><span class="travel-time t-damac">15 min <span class="win-badge">★ Closest</span></span></div>
+            <div class="travel-row"><span class="travel-dest">Expo City Dubai</span><span class="travel-time t-damac">12 min</span></div>
+            <div class="travel-row"><span class="travel-dest">Dubai Investments Park</span><span class="travel-time t-damac">10 min</span></div>
+            <div class="travel-row"><span class="travel-dest">Sports City / Motor City</span><span class="travel-time t-damac">11 min</span></div>
+            <div class="travel-row"><span class="travel-dest">Burj Al Arab</span><span class="travel-time t-damac">25 min</span></div>
+            <div class="travel-row"><span class="travel-dest">Dubai Int'l Airport (DXB)</span><span class="travel-time t-damac">30 min</span></div>
+          </div>
+        </td>
+        <td class="emaar-cell">
+          <div class="tag tag-emaar">Dubai South Adjacency</div>
+          <div class="travel-grid">
+            <div class="travel-row"><span class="travel-dest">Al Maktoum Int'l Airport (DWC)</span><span class="travel-time t-emaar">10 min <span class="win-badge">★ Closest</span></span></div>
+            <div class="travel-row"><span class="travel-dest">Expo City Dubai</span><span class="travel-time t-emaar">10 min</span></div>
+            <div class="travel-row"><span class="travel-dest">Dubai Investments Park</span><span class="travel-time t-emaar">15 min</span></div>
+            <div class="travel-row"><span class="travel-dest">Sports City / Motor City</span><span class="travel-time t-emaar">20 min</span></div>
+            <div class="travel-row"><span class="travel-dest">Burj Al Arab</span><span class="travel-time t-emaar">30 min</span></div>
+            <div class="travel-row"><span class="travel-dest">Dubai Int'l Airport (DXB)</span><span class="travel-time t-emaar">35 min</span></div>
+          </div>
+        </td>
+        <td class="tilal-cell">
+          <div class="tag tag-tilal">Central-South Location</div>
+          <div class="travel-grid">
+            <div class="travel-row"><span class="travel-dest">Al Maktoum Int'l Airport (DWC)</span><span class="travel-time t-tilal">30 min</span></div>
+            <div class="travel-row"><span class="travel-dest">Expo City Dubai</span><span class="travel-time t-tilal">20 min</span></div>
+            <div class="travel-row"><span class="travel-dest">Mall of the Emirates</span><span class="travel-time t-tilal">15 min <span class="win-badge">★ Best Retail</span></span></div>
+            <div class="travel-row"><span class="travel-dest">Sports City / Motor City</span><span class="travel-time t-tilal">10 min</span></div>
+            <div class="travel-row"><span class="travel-dest">Burj Al Arab</span><span class="travel-time t-tilal">20 min</span></div>
+            <div class="travel-row"><span class="travel-dest">Dubai Int'l Airport (DXB)</span><span class="travel-time t-tilal">25 min</span></div>
+          </div>
+        </td>
+      </tr>
+
+      <!-- Infrastructure Upside -->
+      <tr>
+        <td class="row-label">Infrastructure Upside</td>
+        <td class="damac-cell">
+          <div class="spec-value damac" style="font-size:14px;">Very High <span class="win-badge">★ Best Positioned</span></div>
+          <div class="cell-text">Al Maktoum Airport Phase 2 expansion (targeting 150M+ pax post-2030) directly inflates demand in this corridor. Planned metro link and road upgrades further compress travel times. Southern Plan rezoning actively under review. First-mover exposure to largest single infrastructure catalyst in UAE 2025–2035.</div>
+          <div class="score-row">
+            <div class="score-track"><div class="score-fill fill-damac" style="width:90%"></div></div>
+            <span class="score-pct" style="color:var(--damac-accent)">90 / 100</span>
+          </div>
+        </td>
+        <td class="emaar-cell">
+          <div class="spec-value emaar" style="font-size:14px;">Very High</div>
+          <div class="cell-text">Emaar South is within the Dubai South master plan zone — arguably the single most direct beneficiary address for the Al Maktoum expansion. However, much of this infrastructure story is already partially priced into current values. Less off-plan appreciation runway remaining vs Riverside Views.</div>
+          <div class="score-row">
+            <div class="score-track"><div class="score-fill fill-emaar" style="width:82%"></div></div>
+            <span class="score-pct" style="color:var(--emaar-accent)">82 / 100</span>
+          </div>
+        </td>
+        <td class="tilal-cell">
+          <div class="spec-value tilal" style="font-size:14px;">Moderate</div>
+          <div class="cell-text">Tilal Al Ghaf benefits from general Dubai market growth but is not a primary beneficiary of the airport or Expo City narrative. Its upside is driven by luxury demand dynamics and MAF brand, rather than infrastructure catalysts. More suitable for capital preservation than capital growth mandates.</div>
+          <div class="score-row">
+            <div class="score-track"><div class="score-fill fill-tilal" style="width:52%"></div></div>
+            <span class="score-pct" style="color:var(--tilal-accent)">52 / 100</span>
+          </div>
+        </td>
+      </tr>
+
+      <!-- ══ SECTION: AMENITIES ══ -->
+      <tr class="section-divider">
+        <td colspan="4">06 · Amenities &amp; Lifestyle Offering</td>
+      </tr>
+
+      <!-- Amenities -->
+      <tr>
+        <td class="row-label">Signature Amenities</td>
+        <td class="damac-cell">
+          <ul class="amenity-list">
+            <li class="star">Floating Opera House (unique in Dubai)</li>
+            <li class="star">Malibu Cove — resort pool beach</li>
+            <li class="star">Essential Oils Therapeutic Lake</li>
+            <li class="star">Hydroponic Farm + Live Cooking Classes</li>
+            <li class="star">Portofino Restaurant (accessible by boat)</li>
+            <li>Floating Cinema on the waterway</li>
+            <li>Island Restaurant (boat access)</li>
+            <li>Opal Chess Haven — outdoor leisure zone</li>
+            <li>Kidz Adventure Land + Amphitheatre</li>
+            <li>Callisthenics stations + Wall climbing</li>
+            <li>Clubhouse, Games Zone &amp; Retail</li>
+            <li>Spa + Peace Rooms (sleep restoration)</li>
+          </ul>
+        </td>
+        <td class="emaar-cell">
+          <ul class="amenity-list">
+            <li class="star">18-hole championship golf course</li>
+            <li class="star">Golf club and pro shop</li>
+            <li>Community parks and walking trails</li>
+            <li>Swimming pools (multiple clusters)</li>
+            <li>Gym and fitness centres</li>
+            <li>Retail boulevard and F&B</li>
+            <li>Children's play areas</li>
+            <li>Mosque and community facilities</li>
+            <li>School within community</li>
+          </ul>
+          <div class="spec-note">Amenity focus centres on golf and family outdoor recreation. Limited cultural or wellness-specific programming.</div>
+        </td>
+        <td class="tilal-cell">
+          <ul class="amenity-list">
+            <li class="star">70-acre Halo Lagoon</li>
+            <li class="star">11 km of sandy beach frontage</li>
+            <li class="star">Recreational forest and greenways</li>
+            <li class="star">Beach club facilities</li>
+            <li>Community retail and F&B</li>
+            <li>Premium gym and wellness centre</li>
+            <li>Children's playground network</li>
+            <li>Cycling and jogging trails</li>
+            <li>Multiple pool facilities</li>
+            <li>School catchment proximity</li>
+          </ul>
+          <div class="spec-note">Tilal's amenity proposition is centred on the lagoon and beach — genuine physical assets. Culture and gastronomy offering more limited vs Riverside.</div>
+        </td>
+      </tr>
+
+      <!-- Unique Differentiator -->
+      <tr>
+        <td class="row-label">The X-Factor</td>
+        <td class="damac-cell">
+          <div class="tag tag-damac">Cultural Infrastructure</div>
+          <div class="cell-text"><strong>Floating Opera + boat-access dining + Essential Oils Lake</strong> — a curated lifestyle ecosystem with no direct comparator in Dubai residential at this price point. These are not replicable after the fact; they are embedded infrastructure that permanently distinguishes the community and provides a narrative anchor for agency marketing.</div>
+        </td>
+        <td class="emaar-cell">
+          <div class="tag tag-emaar">Championship Golf</div>
+          <div class="cell-text"><strong>18-hole course as daily resident amenity</strong> — extremely rare in Dubai residential. Golf community premium is well-established globally and commands a persistent lifestyle premium. Appeals to a specific high-value buyer cohort (corporate executives, golf-active HNWI).</div>
+        </td>
+        <td class="tilal-cell">
+          <div class="tag tag-tilal">Scale of Natural Infrastructure</div>
+          <div class="cell-text"><strong>70-acre lagoon and 11km beach</strong> are genuine physical assets at a scale that cannot be replicated by later developments. The combination of lagoon, beach, forest and ultra-luxury villas creates a resort-in-the-city experience that commands Dubai's highest residential price premiums.</div>
+        </td>
+      </tr>
+
+      <!-- ══ SECTION: INVESTMENT ══ -->
+      <tr class="section-divider">
+        <td colspan="4">07 · Investment &amp; Yield Metrics</td>
+      </tr>
+
+      <!-- Gross Yield -->
+      <tr>
+        <td class="row-label">Est. Gross Rental Yield</td>
+        <td class="damac-cell">
+          <div class="spec-value damac">7 – 9% p.a. <span class="win-badge">★ Highest Yield</span></div>
+          <div class="spec-sub">Studio and 1-BR apartments in this corridor generate strong short-let yields driven by proximity to airport and Expo City. Growing corporate tenant base from DWC-linked businesses.</div>
+          <div class="score-row">
+            <div class="score-track"><div class="score-fill fill-damac" style="width:88%"></div></div>
+            <span class="score-pct" style="color:var(--damac-accent)">High</span>
+          </div>
+        </td>
+        <td class="emaar-cell">
+          <div class="spec-value emaar">6 – 8% p.a.</div>
+          <div class="spec-sub">Emaar brand attracts premium tenants. Golf community properties achieve above-market rents. Apartments outperform villas on yield; villas preferred for capital gain hold strategies.</div>
+          <div class="score-row">
+            <div class="score-track"><div class="score-fill fill-emaar" style="width:76%"></div></div>
+            <span class="score-pct" style="color:var(--emaar-accent)">Moderate-High</span>
+          </div>
+        </td>
+        <td class="tilal-cell">
+          <div class="spec-value tilal">4 – 6% p.a.</div>
+          <div class="spec-sub">Yield compression typical of ultra-luxury tier. Strong absolute rental values but lower returns relative to ticket price. Better suited to capital preservation and long-term appreciation mandates than yield-first strategies.</div>
+          <div class="score-row">
+            <div class="score-track"><div class="score-fill fill-tilal" style="width:50%"></div></div>
+            <span class="score-pct" style="color:var(--tilal-accent)">Moderate</span>
+          </div>
+        </td>
+      </tr>
+
+      <!-- Capital Appreciation -->
+      <tr>
+        <td class="row-label">Capital Appreciation<br><span style="font-weight:300;font-size:9px;letter-spacing:0;">2026–2028 Projection</span></td>
+        <td class="damac-cell">
+          <div class="spec-value damac">+25 – 35% <span class="win-badge">★ Highest Upside</span></div>
+          <div class="spec-sub">Primary driver: Al Maktoum Phase 2 announcement pipeline and Southern Corridor repricing. Off-plan entry preserves maximum runway. Early-cycle comparable to Dubai Marina 2006 or Business Bay 2014.</div>
+        </td>
+        <td class="emaar-cell">
+          <div class="spec-value emaar">+15 – 22%</div>
+          <div class="spec-sub">Emaar South's appreciation story is partially delivered. Remaining upside driven by airport construction progress milestones and community maturation. More predictable range but lower ceiling.</div>
+        </td>
+        <td class="tilal-cell">
+          <div class="spec-value tilal">+10 – 16%</div>
+          <div class="spec-sub">Ultra-luxury tier appreciates in line with general Dubai HNWI demand dynamics. Less exposed to infrastructure catalyst. Premium already embedded in pricing limits percentage upside, though absolute AED gains remain material.</div>
+        </td>
+      </tr>
+
+      <!-- Golden Visa -->
+      <tr>
+        <td class="row-label">Golden Visa Eligibility</td>
+        <td class="damac-cell">
+          <div class="tag tag-damac">Yes — AED 2M Threshold</div>
+          <div class="cell-text">1-BR and above (combined with payment milestones) can qualify for UAE 10-year Golden Visa. Particularly valued by UK HNWIs seeking dual-jurisdiction flexibility post-Brexit. DAMAC provide facilitation support.</div>
+        </td>
+        <td class="emaar-cell">
+          <div class="tag tag-emaar">Yes — AED 2M Threshold</div>
+          <div class="cell-text">Same eligibility criteria apply. Townhouse and villa products more naturally cross the AED 2M threshold. Emaar's administrative infrastructure for Golden Visa processing is well-developed.</div>
+        </td>
+        <td class="tilal-cell">
+          <div class="tag tag-tilal">Yes — Naturally Qualifying</div>
+          <div class="cell-text">All Tilal Al Ghaf villa and mansion products comfortably exceed AED 2M threshold. Buyers are almost universally eligible. Golden Visa is a baseline expectation rather than a differentiating feature at this price tier.</div>
+        </td>
+      </tr>
+
+      <!-- ══ VERDICT ROW ══ -->
+      <tr class="section-divider">
+        <td colspan="4">08 · Analyst Verdict</td>
+      </tr>
+
+      <tr class="verdict-row">
+        <td class="row-label" style="background:var(--row-label-bg);">Agency Positioning</td>
+        <td class="verdict-damac">
+          <div class="verdict-title">DAMAC Riverside Views — Growth &amp; Yield Play</div>
+          <div class="verdict-body">Best suited to UK investors seeking <strong>maximum appreciation runway + active yield</strong>. The lowest entry point in this comparison, combined with the strongest infrastructure catalyst exposure, makes Azure 2 the most compelling off-plan proposition for buyers with 3–5 year horizons. The cultural amenity package (Floating Opera, boat dining, hydroponic farm) provides a durable marketing narrative. Position as the corridor's first-mover opportunity — the address that will define the Dubai Southern District.</div>
+        </td>
+        <td class="verdict-emaar">
+          <div class="verdict-title">Emaar South — Quality &amp; Confidence</div>
+          <div class="verdict-body">Ideal for buyers who prioritise <strong>developer credibility and delivery certainty</strong> above maximum upside. Emaar's brand and track record justify a modest premium. The golf offering is a genuine lifestyle differentiator. Suitable for clients who experienced the 2008–2012 cycle and require institutional-grade counterparty security. Slightly lower yield and appreciation ceiling reflects the quality premium baked into pricing.</div>
+        </td>
+        <td class="verdict-tilal">
+          <div class="verdict-title">Tilal Al Ghaf — Wealth Preservation</div>
+          <div class="verdict-body">The right product for clients with <strong>AED 3M+ budgets seeking capital preservation</strong>, premium lifestyle, and scarcity value. Not a yield story. Tilal Al Ghaf is about owning one of Dubai's genuinely limited supply of lagoon-and-beach villa addresses. Suitable for UHNWI clients, long-term hold mandates, and buyers prioritising residential quality over investment metrics. Excellent for clients relocating to Dubai.</div>
+        </td>
+      </tr>
+
+    </tbody>
+  </table>
+  </div><!-- end table-wrap -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-brand">
+      <span>DAMAC Properties · Sales Intelligence</span>
+      Competitive Matrix — Dubai Southern Corridor
+    </div>
+    <div class="footer-disc">
+      All pricing, yield estimates and projections are indicative as at Q1 2026. AED/GBP rate applied: 3.68. Competitor data sourced from public domain, developer communications and market intelligence. Forward-looking projections do not constitute guaranteed returns. For internal sales training use only — not for direct client distribution without authorisation.
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
